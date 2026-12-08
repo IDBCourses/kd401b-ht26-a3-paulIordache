@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Vanilla JS Counter</title>
+</head>
+<body>
+<div id="app">
+    <p id="counter">0</p>
+    <button id="increment">Increment</button>
+</div>
+<script>
+    let count = 0; // Initialize the counter variable with 0
+    const counterDisplay = document.getElementById('counter'); // Initialize the counter display variable
+    const incrementButton = document.getElementById('increment'); // Increment button
+
+    // Event listener listens to a click event which increases the count then updates the text content with the current value of the count variable initialized earlier
+    incrementButton.addEventListener('click', () => {
+        count++;
+        counterDisplay.textContent = count;
+    });
+</script>
+</body>
+</html>
