@@ -295,6 +295,41 @@ a:hover {
     -webkit-mask: var(--icon) center / contain no-repeat;
 }
 
+.icon-color {
+    --logo-url: none;
+    --logo-size: 16px;
+    color: transparent;
+    background: var(--logo-url) center / contain no-repeat;
+    mask: none;
+    -webkit-mask: none;
+    width: var(--logo-size);
+    height: var(--logo-size);
+}
+
+.figma-logo {
+    --logo-url: url("./icons/figma-logo.svg");
+}
+
+.js-logo {
+    --logo-url: url("./icons/JS_pink.svg");
+}
+
+.cpp-logo {
+    --logo-url: url("./icons/C++_Logo.svg");
+}
+
+.check-icon {
+    --icon: url("./icons/check.svg");
+    width: 24px;
+    height: 24px;
+    margin-left: auto;
+    visibility: hidden;
+}
+
+.filter-item.is-checked .check-icon {
+    visibility: visible;
+}
+
 .nav-arrow-right {
     --icon: url("./icons/nav-arrow-right.svg");
     width: 24px;
@@ -305,6 +340,19 @@ a:hover {
     --icon: url("./icons/search.svg");
     width: 24px;
     height: 24px;
+}
+
+
+.close-icon {
+    --icon: url("./icons/minus-circle.svg");
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+    transition: transform 0.15s ease;
+}
+
+.close-icon:hover {
+    transform: scale(1.2);
 }
 
 .filter-icon {
@@ -358,17 +406,26 @@ a:hover {
     color: var(--component-neutral-text);
     border: 1px solid var(--component-general-component-outline);
     border-radius: 12px;
+    box-shadow: 5px 5px var(--component-general-component-outline);
+    transition:
+            transform 0.1s ease,
+            box-shadow 0.1s ease,
+            opacity 0.15s ease;
 }
 
 .filter-list[hidden] {
     display: none;
 }
 
+.filter-list:active {
+    transform: translate(3px, 3px);
+    box-shadow: 2px 2px var(--component-general-component-outline);
+}
+
 #filter-list2 {
     top: var(--filter2-top, 0px);
     left: var(--filter2-left, 168px);
 }
-
 
 .filter-item {
     padding: 8px 12px;
@@ -381,6 +438,10 @@ a:hover {
     justify-content: space-between;
 }
 
+#filter-list2 > .filter-item {
+    justify-content: start;
+}
+
 .filter-item:hover,
 .filter-item.is-selected {
     background: var(--component-button-selected);
@@ -391,4 +452,34 @@ a:hover {
         opacity: 0;
         transform: translateY(-8px);
     }
+}
+
+.list-filters {
+    display: grid;
+    grid-template-columns: repeat(3, max-content);
+    gap: 16px 32px ;
+    margin-left: 32px;
+}
+
+.active-filter {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 16px;
+    background-color: var(--component-button-bg);
+    color: var(--component-button-text);
+    gap: 16px;
+    border-radius: 8px;
+    white-space: nowrap;
+}
+
+.active-filter > .icon {
+    color: var(--component-button-text);
+}
+
+.search-filtered {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
 }
