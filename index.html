@@ -13,14 +13,62 @@
             rel="stylesheet"
     />
 
-    <link rel="stylesheet" href="style.css"/>
+    <link rel="stylesheet" href="css/style.css"/>
 
-    <script src="script.js"></script>
+    <script type="module" src="/src/theme.ts"></script>
+    <script type="module" src="/src/filters.ts"></script>
 </head>
 
 <body>
 <header>
-    <h1 class="title title-3xl">Blog Site Title</h1>
+    <div>
+        <h1 class="title title-3xl">Blog Site Title</h1>
+    </div>
+
+    <!--// SEARCH BAR START \\-->
+    <div class="search-filtered">
+
+        <form class="search-bar" role="search" action="/search">
+            <!--// TEXT FIELD START \\-->
+            <div class="search-field body body-base">
+                <span class="icon search-icon" aria-hidden="true"></span>
+                <input type="search" name="q" aria-label="Search by keyword" placeholder="Search by keyword"/>
+            </div>
+
+
+            <div class="filter-wrapper">
+                <button class="filter-button" type="button" aria-label="Open search filters" aria-expanded="false"
+                        aria-controls="filter-list">
+                    <span class="icon filter-icon" aria-hidden="true"></span>
+                </button>
+                <div class="filter-menus">
+                    <ul id="filter-list" class="filter-list body body-base">
+                        <li class="filter-item">
+                            <span>Sort by</span>
+                            <span class="icon nav-arrow-right" aria-hidden="true"></span>
+                        </li>
+
+                        <li class="filter-item">
+                            <span>Software</span>
+                            <span class="icon nav-arrow-right" aria-hidden="true"></span>
+                        </li>
+
+                        <li class="filter-item">
+                            <span>Field</span>
+                            <span class="icon nav-arrow-right" aria-hidden="true"></span>
+                        </li>
+
+                    </ul>
+                    <ul id="filter-list2" class="filter-list body body-base" hidden></ul>
+                </div>
+            </div>
+            <!-- SEARCH FILTER BUTTON END -->
+
+        </form>
+        <div class="list-filters"></div>
+    </div>
+    <!-- SEARCH BAR END -->
+
     <nav>
         <ul>
             <li><a href=".">Home</a></li>

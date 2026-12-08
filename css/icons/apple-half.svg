@@ -1,0 +1,9 @@
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<mask id="stroke0_4110_3463" fill="white">
+<path d="M22 12.0001C22 21.0001 17 23 12 22.0001C7 23 2 21.0001 2 12.0001C2 3.00005 6 3.00003 12 5.00008C17 3.00003 22 3.00005 22 12.0001Z"/>
+</mask>
+<path d="M22 12.0001C22 21.0001 17 23 12 22.0001C7 23 2 21.0001 2 12.0001C2 3.00005 6 3.00003 12 5.00008C17 3.00003 22 3.00005 22 12.0001Z" stroke-width="3" stroke="#131927" mask="url(#stroke0_4110_3463)"/>
+<path d="M12 5.5C12 3 11 2 9 2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="#131927"/>
+<path d="M12 6V21" stroke-width="1.5" stroke="#131927"/>
+<path d="M15 12L15 14" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="#131927"/>
+</svg>
