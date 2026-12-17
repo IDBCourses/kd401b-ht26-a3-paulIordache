@@ -234,15 +234,15 @@ a {
     color: var(--component-link-normal);
 }
 
-a:hover {
-    text-decoration-thickness: 2px;
-}
-
 header nav a {
     text-decoration: none;
     font-family: var(--font-family-title), sans-serif;
     font-weight: var(--font-weight-medium);
     font-size: var(--font-size-md);
+}
+
+a:hover {
+    text-decoration-thickness: 2px;
 }
 
 header nav a:hover {
