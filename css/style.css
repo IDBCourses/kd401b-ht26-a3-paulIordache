@@ -230,6 +230,14 @@ header nav {
     gap: 32px;
 }
 
+a {
+    color: var(--component-link-normal);
+}
+
+a:hover {
+    text-decoration-thickness: 2px;
+}
+
 header nav a {
     text-decoration: none;
     font-family: var(--font-family-title), sans-serif;
@@ -239,14 +247,6 @@ header nav a {
 
 header nav a:hover {
     text-decoration: underline;
-    text-decoration-thickness: 2px;
-}
-
-a {
-    color: var(--component-link-normal);
-}
-
-a:hover {
     text-decoration-thickness: 2px;
 }
 
@@ -550,13 +550,13 @@ a:hover {
     justify-content: space-between;
 }
 
-#filter-list2 > .filter-item {
-    justify-content: start;
-}
-
 .filter-item:hover,
 .filter-item.is-selected {
     background: var(--component-button-selected);
+}
+
+#filter-list2 > .filter-item {
+    justify-content: start;
 }
 
 @starting-style {
@@ -813,6 +813,10 @@ a:hover {
     text-decoration: none;
 }
 
+.project-link:focus-visible {
+    outline: none;
+}
+
 .project-title {
     text-align: center;
 }
@@ -847,10 +851,6 @@ a:hover {
     text-decoration: none;
     text-decoration-thickness: 2px;
     color: var(--component-link-normal);
-}
-
-.project-link:focus-visible {
-    outline: none;
 }
 
 .project-card:has(.project-link:focus-visible) {
