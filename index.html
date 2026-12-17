@@ -16,7 +16,9 @@
     <link rel="stylesheet" href="css/style.css"/>
 
     <script type="module" src="/src/theme.ts"></script>
-    <script type="module" src="/src/filters.ts"></script>
+    <script type="module" src="/src/project-card/projects.ts"></script>
+    <script type="module" src="/src/filter-projects/filter_projects.ts"></script>
+    <script type="module" src="/src/mini-projects/marquee.ts"></script>
 </head>
 
 <body>
@@ -25,64 +27,82 @@
         <h1 class="title title-3xl">Blog Site Title</h1>
     </div>
 
-    <!--// SEARCH BAR START \\-->
-    <div class="search-filtered">
-
-        <form class="search-bar" role="search" action="/search">
-            <!--// TEXT FIELD START \\-->
-            <div class="search-field body body-base">
-                <span class="icon search-icon" aria-hidden="true"></span>
-                <input type="search" name="q" aria-label="Search by keyword" placeholder="Search by keyword"/>
-            </div>
-
-
-            <div class="filter-wrapper">
-                <button class="filter-button" type="button" aria-label="Open search filters" aria-expanded="false"
-                        aria-controls="filter-list">
-                    <span class="icon filter-icon" aria-hidden="true"></span>
-                </button>
-                <div class="filter-menus">
-                    <ul id="filter-list" class="filter-list body body-base">
-                        <li class="filter-item">
-                            <span>Sort by</span>
-                            <span class="icon nav-arrow-right" aria-hidden="true"></span>
-                        </li>
-
-                        <li class="filter-item">
-                            <span>Software</span>
-                            <span class="icon nav-arrow-right" aria-hidden="true"></span>
-                        </li>
-
-                        <li class="filter-item">
-                            <span>Field</span>
-                            <span class="icon nav-arrow-right" aria-hidden="true"></span>
-                        </li>
-
-                    </ul>
-                    <ul id="filter-list2" class="filter-list body body-base" hidden></ul>
-                </div>
-            </div>
-            <!-- SEARCH FILTER BUTTON END -->
-
-        </form>
-        <div class="list-filters"></div>
-    </div>
-    <!-- SEARCH BAR END -->
-
-    <nav>
-        <ul>
-            <li><a href=".">Home</a></li>
-            <li><a href=".">About</a></li>
-            <li><a href=".">Contact</a></li>
-        </ul>
+    <nav aria-label="Primary navigation">
+        <a href="#projects-heading">Projects</a>
+        <a href="#blog">Blog</a>
+        <a href="#contact">Contact</a>
     </nav>
-    <button id="theme-toggle" type="button" aria-pressed="false">
-        Toggle theme
+
+    <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to dark theme">
+        <span class="icon moon-icon" aria-hidden="true"></span>
     </button>
 </header>
 
 <main>
+    <section class="marquee" aria-labelledby="projects-heading">
+        <div class="marquee-header">
+            <div style="display: flex; align-items: center; justify-content: center; gap: 1rem;">
+                <h2 id="projects-heading" class="title title-xl">Projects</h2>
+                <button id="detailed-projects-toggle" class="marquee-toggle body body-base" type="button"
+                        aria-expanded="false" aria-controls="detailed-projects-search marquee-viewport group-projects">
+                    Show detailed projects
+                </button>
+            </div>
+
+            <div class="marquee-controls">
+                <button id="marquee-toggle" class="marquee-toggle body body-base" type="button" aria-pressed="false">
+                    Pause scrolling
+                </button>
+            </div>
+        </div>
+
+        <div id="marquee-viewport" class="marquee-viewport">
+            <div class="marquee-track">
+                <ul class="marquee-group" aria-label="List of projects"></ul>
+            </div>
+        </div>
+
+        <div id="detailed-projects-search" class="search-filtered" hidden>
+            <form class="search-bar" role="search" action="/search">
+                <div class="search-field body body-base">
+                    <span class="icon search-icon" aria-hidden="true"></span>
+                    <input type="search" name="q" aria-label="Search by keyword" placeholder="Search by keyword"/>
+                </div>
+
+                <div class="filter-wrapper">
+                    <button class="filter-button" type="button" aria-label="Open search filter_projects" aria-expanded="false"
+                            aria-controls="filter-list">
+                        <span class="icon filter-icon" aria-hidden="true"></span>
+                    </button>
+                    <div class="filter-menus">
+                        <ul id="filter-list" class="filter-list body body-base">
+                            <li class="filter-item">
+                                <span>Sort by</span>
+                                <span class="icon nav-arrow-right" aria-hidden="true"></span>
+                            </li>
+
+                            <li class="filter-item">
+                                <span>Software</span>
+                                <span class="icon nav-arrow-right" aria-hidden="true"></span>
+                            </li>
+
+                            <li class="filter-item">
+                                <span>Field</span>
+                                <span class="icon nav-arrow-right" aria-hidden="true"></span>
+                            </li>
+                        </ul>
+                        <ul id="filter-list2" class="filter-list body body-base" hidden></ul>
+                    </div>
+                </div>
+            </form>
+            <div class="list-filters">
+
+            </div>
+        </div>
+    </section>
+
     <article>
+        <ul class="group-projects" id="group-projects" aria-label="List of projects" hidden></ul>
         <h2 class="title title-2xl">Title of the First Blog Post</h2>
         <p>
             <time datetime="2025-11-11">November 11, 2025</time>
@@ -104,7 +124,6 @@
             </p>
             <p>More content goes here.</p>
         </section>
-        <!-- Optional: Comments section -->
         <section aria-label="Comments">
             <h4 class="title title-lg">Comments</h4>
             <p>Comment 1: Great post!</p>
@@ -124,5 +143,17 @@
     <p class="body-caption">&copy; 2025 Blog Site. All rights reserved.</p>
     <p><a href="mailto:contact@example.com">Contact Us</a></p>
 </footer>
+
+<div id="project-glance-backdrop" class="project-glance-backdrop" hidden></div>
+
+<aside id="project-glance" class="project-glance" role="region" aria-labelledby="project-glance-title" hidden>
+    <div class="project-glance-header">
+        <h2 id="project-glance-title" class="title title-xl"></h2>
+        <button id="project-glance-close" class="marquee-toggle body body-base" type="button"
+                aria-label="Close project preview">
+            Close
+        </button>
+    </div>
+</aside>
 </body>
 </html>

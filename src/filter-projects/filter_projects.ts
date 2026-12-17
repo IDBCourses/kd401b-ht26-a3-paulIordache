@@ -1,49 +1,73 @@
-type TimerId = ReturnType<typeof setTimeout>;
+import {projects} from "../project-card/data";
+import {renderDetailedProjects} from "../project-card/projects";
+import {HOVER_CLOSE_DELAY, HOVER_OPEN_DELAY} from "./data";
+import {
+    filterButton,
+    filterList,
+    filterList2,
+    filterMenus,
+    filterWrapper,
+    items,
+    listFilters,
+    searchForm,
+    searchInput,
+    zeroFiltersSpan
+} from "./html_elements";
+import {SecondListItem, subMenus, TimerId} from "./types";
 
-// icon must match desired CSS class (e.g. figma-logo)
-type SecondListItem = {
-    icon: string | null;
-    label: string;
-    checkMark: boolean;
-}
-
-let filters: HTMLElement[] = [];
+export let filter_projects: HTMLElement[] = [];
 
 document.addEventListener("DOMContentLoaded", () => {
-    const filterButton = document.querySelector<HTMLButtonElement>(".filter-button");
-    const filterWrapper = document.querySelector<HTMLElement>(".filter-wrapper");
-    const filterMenus = document.querySelector<HTMLElement>(".filter-menus");
-    const listFilters = document.querySelector<HTMLElement>(".list-filters");
-    const filterList = document.getElementById("filter-list");
-    const filterList2 = document.getElementById("filter-list2");
+    const updateEmptyFiltersMessage = (): void => {
+        if (!listFilters) return;
 
-    if (!filterButton || !filterList || !filterList2 || !filterMenus) {
-        return;
-    }
-
-    const HOVER_OPEN_DELAY = 180;
-    const HOVER_CLOSE_DELAY = 50;
-
-    const subMenus: Record<string, SecondListItem[]> = {
-        "Sort by": [
-            {icon: null, label: "Date", checkMark: false},
-            {icon: null, label: "Name", checkMark: false},
-        ],
-        "Software": [
-            {icon: "figma-logo", label: "Figma", checkMark: false},
-            {icon: "js-logo", label: "Javascript", checkMark: false},
-            {icon: "cpp-logo", label: "C++", checkMark: false}
-        ],
-        "Field": [
-            {icon: null, label: "Finance", checkMark: false},
-            {icon: null, label: "Game Design", checkMark: false},
-            {icon: null, label: "Websites", checkMark: false}
-        ],
+        if (filter_projects.length === 0) {
+            if (!listFilters.contains(zeroFiltersSpan)) {
+                listFilters.appendChild(zeroFiltersSpan);
+            }
+        } else {
+            zeroFiltersSpan.remove();
+        }
     };
 
-    const items = Array.from(filterList.querySelectorAll<HTMLLIElement>(".filter-item"));
+    updateEmptyFiltersMessage();
+
     let openTimer: TimerId | null = null;
     let closeTimer: TimerId | null = null;
+
+    const applyFilters = (): void => {
+        const query = searchInput?.value.trim().toLowerCase() ?? "";
+
+        const activeTags = Object.entries(subMenus)
+            .filter(([key]) => key !== "Sort by")
+            .flatMap(([, list]) => list)
+            .filter((item) => item.checkMark)
+            .map((item) => item.label.toLowerCase());
+
+        const filteredProjects = projects.filter((project) => {
+            const projectTags = project.tags.map((tag) => tag.toLowerCase());
+
+            const matchesSearch =
+                query === "" ||
+                project.title.toLowerCase().includes(query) ||
+                project.detailedDescription.toLowerCase().includes(query) ||
+                projectTags.some((tag) => tag.includes(query));
+
+            const matchesTags =
+                activeTags.length === 0 ||
+                activeTags.some((selected) => projectTags.includes(selected));
+
+            return matchesSearch && matchesTags;
+        });
+
+        renderDetailedProjects(filteredProjects);
+    };
+
+    searchInput?.addEventListener("input", applyFilters);
+    searchForm?.addEventListener("submit", (e: SubmitEvent) => {
+        e.preventDefault();
+        applyFilters();
+    });
 
     const clearTimers = (): void => {
         if (openTimer) {
@@ -72,12 +96,11 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     };
 
-    const renderSubMenu = (options: SecondListItem[]): void => {
+    const renderSubMenu = (key: string, options: SecondListItem[]): void => {
         filterList2.innerHTML = "";
         options.forEach((item) => {
             const filterItem = document.createElement("li");
             filterItem.className = "filter-item";
-            // restore the saved state when the submenu is re-rendered
             filterItem.classList.toggle("is-checked", item.checkMark);
 
             const icon = document.createElement("span");
@@ -93,11 +116,9 @@ document.addEventListener("DOMContentLoaded", () => {
             checkMarkIcon.className = "icon check-icon";
             checkMarkIcon.setAttribute("aria-hidden", "true");
 
-
             filterItem.append(text, checkMarkIcon);
             item.icon && filterItem.prepend(icon);
 
-            // toggle the check mark on click
             filterItem.addEventListener("click", () => {
                 item.checkMark = !item.checkMark;
                 filterItem.classList.toggle("is-checked", item.checkMark);
@@ -116,24 +137,35 @@ document.addEventListener("DOMContentLoaded", () => {
                         item.checkMark = false;
                         filterItem.classList.remove("is-checked");
 
-                        const index = filters.indexOf(activeFilter);
+                        const index = filter_projects.indexOf(activeFilter);
                         if (index !== -1) {
-                            filters[index].remove();
-                            filters.splice(index, 1);
+                            filter_projects[index].remove();
+                            filter_projects.splice(index, 1);
+                        }
+
+                        updateEmptyFiltersMessage();
+
+                        if (key !== "Sort by") {
+                            applyFilters();
                         }
                     });
 
-                    filters.push(activeFilter);
+                    filter_projects.push(activeFilter);
                     activeFilter.append(text, closeIcon);
                     listFilters?.append(activeFilter);
+                    updateEmptyFiltersMessage();
                 } else {
-                    const index = filters.findIndex((el) => el.dataset.label === item.label);
+                    const index = filter_projects.findIndex((el) => el.dataset.label === item.label);
                     if (index !== -1) {
-                        filters[index].remove();
-                        filters.splice(index, 1);
+                        filter_projects[index].remove();
+                        filter_projects.splice(index, 1);
                     }
+                    updateEmptyFiltersMessage();
                 }
-                console.log(filters);
+
+                if (key !== "Sort by") {
+                    applyFilters();
+                }
             });
 
             filterList2.appendChild(filterItem);
@@ -141,17 +173,16 @@ document.addEventListener("DOMContentLoaded", () => {
     };
 
     const openSubMenuForItem = (item: HTMLLIElement): void => {
-        // textContent can be null, so use ?. here as well
         const key = item.querySelector("span")?.textContent?.trim();
         const options = key ? subMenus[key] : undefined;
-        if (!options || filterList.hidden) {
+        if (!key || !options || filterList.hidden) {
             return;
         }
 
         items.forEach((el) => el.classList.remove("is-selected"));
         item.classList.add("is-selected");
 
-        renderSubMenu(options);
+        renderSubMenu(key, options);
         filterList2.hidden = false;
 
         const topOffset = item.offsetTop - filterList2.clientTop;
@@ -211,7 +242,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     document.addEventListener("click", (e: MouseEvent) => {
-        // e.target is EventTarget | null, but contains() needs a Node
         if (
             filterWrapper
             && e.target instanceof Node
